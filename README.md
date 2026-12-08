@@ -18,8 +18,9 @@ Self-contained HTML activities for A2–B2 learners. No login, no installation �
 | [Bram Stoker's *Dracula*](https://fxpriour.github.io/listening-activities/dracula.html) | Gothic literature, 19th century (TED-Ed, up to 3:21) | A2–B2 |
 | [Mary Shelley's *Frankenstein*](https://fxpriour.github.io/listening-activities/frankenstein.html) | Gothic literature, Romantic period (TED-Ed, up to 2:55) | A2–B2 |
 | [Lovecraft: *Titan of Terror*](https://fxpriour.github.io/listening-activities/lovecraft.html) | Cosmic horror, Cthulhu Mythos (TED-Ed) | A2–B2 |
+| [The fear of numbers](https://fxpriour.github.io/listening-activities/fear_of_numbers.html) | Numbers & statistics (BBC Learning English, 6 Minute English) | B1–B2 |
 
-**Exercise types:** fill in the blanks · multiple choice · open questions  
+**Exercise types:** fill in the blanks · multiple choice · vocabulary matching · ordering · true/false · open questions  
 **Languages:** instructions in English; some questions allow — or require — answers in French
 
 > **Note on open questions:** these pages show a suggested answer for self-correction. A fully interactive version — with AI-powered evaluation of written responses — is available on Moodle for enrolled students. The GitHub version omits this feature because embedding an API key in a public file would expose it to misuse.
@@ -37,8 +38,9 @@ Activités HTML autonomes pour apprenants de niveau A2–B2. Aucune installation
 | [Bram Stoker's *Dracula*](https://fxpriour.github.io/listening-activities/dracula.html) | Littérature gothique, XIXe siècle (TED-Ed, jusqu'à 3:21) | A2–B2 |
 | [Mary Shelley's *Frankenstein*](https://fxpriour.github.io/listening-activities/frankenstein.html) | Littérature gothique, Romantisme (TED-Ed, jusqu'à 2:55) | A2–B2 |
 | [Lovecraft: *Titan of Terror*](https://fxpriour.github.io/listening-activities/lovecraft.html) | Horreur cosmique, Mythe de Cthulhu (TED-Ed) | A2–B2 |
+| [The fear of numbers](https://fxpriour.github.io/listening-activities/fear_of_numbers.html) | Chiffres et statistiques (BBC Learning English, 6 Minute English) | B1–B2 |
 
-**Types d'exercices :** texte à trous · QCM · questions ouvertes  
+**Types d'exercices :** texte à trous · QCM · appariement de vocabulaire · remise en ordre · vrai/faux · questions ouvertes  
 **Langues :** consignes en anglais ; certaines questions acceptent — ou exigent — une réponse en français
 
 > **Note sur les questions ouvertes :** une réponse suggérée est fournie pour l'autocorrection. La version Moodle intègre une évaluation automatisée par IA — cette fonctionnalité est absente ici pour des raisons de sécurité (clé API publiquement exposée).
