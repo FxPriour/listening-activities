@@ -73,6 +73,8 @@
   .fr { color: var(--text3); font-size: 14px; font-style: italic; margin-bottom: 16px; }
   h3 { font-size: 16px; font-weight: 600; margin: 20px 0 10px; color: var(--accent); }
 
+  .player { display: flex; justify-content: center; margin: 14px 0; }
+  .player iframe { width: 100%; max-width: 400px; height: 500px; border: 1px solid var(--border); border-radius: var(--radius); background: #000; }
   .listen-box { background: var(--accent-light); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; margin-top: 10px; }
   .listen-box a { color: var(--accent); font-weight: 600; }
   .listen-box ul { margin: 8px 0 0 20px; }
@@ -155,13 +157,16 @@
 <!-- AUDIO -->
 <section class="card">
   <h2>The audio</h2>
-  <p class="instr">Open the programme in a new tab. You will listen to the whole programme once, then to a 2-minute extract.</p>
-  <p class="fr">Ouvrez l'émission dans un nouvel onglet. Vous écouterez l'émission entière une fois, puis un extrait de 2 minutes.</p>
+  <p class="instr">Play the programme below. You will listen to the whole programme once, then to a 3-minute extract (1:49 – 4:45).</p>
+  <p class="fr">Écoutez l'émission ci-dessous. Vous écouterez l'émission entière une fois, puis un extrait de 3 minutes (1:49 – 4:45).</p>
+  <div class="player" id="player">
+    <iframe src="https://www.bbc.co.uk/programmes/p09sxbjw/player" title="BBC 6 Minute English – The fear of numbers" width="400" height="500" frameborder="0" allow="autoplay; fullscreen" loading="lazy"></iframe>
+  </div>
   <div class="listen-box">
-    🎧 <a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210823" target="_blank" rel="noopener">BBC Learning English – The fear of numbers</a>
+    🎧 Player not working? Open it on the BBC website: <a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210823" target="_blank" rel="noopener">BBC Learning English – The fear of numbers</a>
     <ul>
       <li><strong>Whole programme:</strong> about 6 minutes (Part 3)</li>
-      <li><strong>Focus extract (Part 4):</strong> starts when Sam says <em>"This is something The Why Factor programme…"</em> and stops when Neil says <em>"…we know enough to work things out"</em></li>
+      <li><strong>Focus extract (Part 4): 1:49 – 4:45.</strong> It starts when Sam says <em>"This is something The Why Factor programme…"</em> and stops when Neil says <em>"…we know enough to work things out"</em></li>
     </ul>
   </div>
 </section>
@@ -248,8 +253,9 @@
 <!-- 4 SECOND LISTENING -->
 <section class="card">
   <h2><span class="step">4</span> Second listening – focus on the extract</h2>
-  <p class="instr">Listen to the extract twice. Answer in short sentences, then compare with the suggested answer.</p>
-  <p class="fr">Écoutez l'extrait deux fois. Répondez par des phrases courtes, puis comparez avec la réponse suggérée.</p>
+  <div class="listen-box" style="margin:6px 0 12px;">🎧 <strong>Extract: 1:49 – 4:45</strong> · from <em>"This is something The Why Factor programme…"</em> to <em>"…we know enough to work things out"</em></div>
+  <p class="instr">Scroll up to the <a href="#player" style="color:var(--accent)">player</a> and listen to the extract twice. Answer in short sentences, then compare with the suggested answer.</p>
+  <p class="fr">Extrait : de 1:49 à 4:45. Écoutez l'extrait deux fois. Répondez par des phrases courtes, puis comparez avec la réponse suggérée.</p>
 
   <h3>A. Charles Seife</h3>
   <ol class="qs" start="1">
