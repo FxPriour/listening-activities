@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Listening Activity – The fear of numbers (BBC 6 Minute English)</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --grid: rgba(44,95,138,0.07);
+    --surface: #ffffff;
+    --surface2: #f8fafc;
+    --border: #dbe2ea;
+    --text: #1b2430;
+    --text2: #4d5b6b;
+    --text3: #8794a3;
+    --accent: #1f5f99;
+    --accent-light: #e6eff8;
+    --amber: #d98a1c;
+    --amber-light: #fdf3e2;
+    --green: #1e8a4c;
+    --green-light: #e5f5ec;
+    --red: #c0392b;
+    --red-light: #fbeaea;
+    --radius: 8px;
+    --radius-lg: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px 80px; }
+
+  header { padding: 48px 0 28px; }
+  .kicker { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--text3); margin-bottom: 10px; }
+  h1 { font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 1.15; margin-bottom: 8px; }
+  h1 .num { font-family: 'JetBrains Mono', monospace; color: var(--amber); }
+  .subtitle { color: var(--text2); font-size: 17px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .chip { font-size: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 3px 12px; color: var(--text2); }
+  .back { display: inline-block; margin-bottom: 20px; font-size: 14px; color: var(--accent); text-decoration: none; }
+  .back:hover { text-decoration: underline; }
+
+  .score-bar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(255,255,255,.95); backdrop-filter: blur(4px);
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 10px 18px; margin-bottom: 24px;
+  }
+  .score-label { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--text3); }
+  .score-progress { flex: 1; height: 8px; background: var(--accent-light); border-radius: 8px; overflow: hidden; }
+  .score-fill { height: 100%; width: 0; background: var(--accent); transition: width .4s; }
+  .score-val { font-family: 'JetBrains Mono', monospace; font-size: 15px; color: var(--accent); min-width: 64px; text-align: right; }
+
+  section.card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 26px 28px; margin-bottom: 22px;
+  }
+  .card h2 { font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin-bottom: 4px; display: flex; gap: 10px; align-items: baseline; }
+  .card h2 .step { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #fff; background: var(--amber); border-radius: 6px; padding: 1px 8px; }
+  .instr { color: var(--text2); margin-bottom: 4px; }
+  .fr { color: var(--text3); font-size: 14px; font-style: italic; margin-bottom: 16px; }
+  h3 { font-size: 16px; font-weight: 600; margin: 20px 0 10px; color: var(--accent); }
+
+  .listen-box { background: var(--accent-light); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; margin-top: 10px; }
+  .listen-box a { color: var(--accent); font-weight: 600; }
+  .listen-box ul { margin: 8px 0 0 20px; }
+
+  ol.qs { margin-left: 22px; }
+  ol.qs > li { margin-bottom: 14px; padding-left: 4px; }
+
+  textarea, input[type=text], select {
+    font: inherit; font-size: 15px; color: var(--text);
+    border: 1px solid var(--border); border-radius: 6px; background: var(--surface2);
+    padding: 7px 10px;
+  }
+  textarea { width: 100%; min-height: 62px; margin-top: 6px; resize: vertical; }
+  textarea:focus, input:focus, select:focus { outline: 2px solid var(--accent-light); border-color: var(--accent); }
+  input.gap { width: 140px; padding: 3px 8px; }
+
+  table.match { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  table.match td, table.match th { border-bottom: 1px solid var(--border); padding: 8px 6px; vertical-align: middle; text-align: left; }
+  table.match th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--text3); font-weight: 600; }
+  table.match select { width: 70px; }
+  .defs { list-style: none; columns: 2; column-gap: 28px; margin-top: 12px; font-size: 15px; }
+  .defs li { break-inside: avoid; margin-bottom: 6px; }
+  .defs b { font-family: 'JetBrains Mono', monospace; color: var(--amber); margin-right: 4px; }
+
+  .tf-row { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+  .tf-row label { margin-left: 10px; cursor: pointer; }
+  .tf-row textarea { grid-column: 1 / -1; min-height: 38px; margin-top: 0; }
+
+  .options label { display: block; padding: 4px 0; cursor: pointer; }
+
+  .ok { background: var(--green-light) !important; border-color: var(--green) !important; }
+  .ko { background: var(--red-light) !important; border-color: var(--red) !important; }
+  .mark { font-size: 13px; font-weight: 600; margin-left: 6px; }
+  .mark.ok-t { color: var(--green); } .mark.ko-t { color: var(--red); }
+
+  .btns { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .btn { font: inherit; font-size: 14px; font-weight: 600; border-radius: 8px; padding: 8px 16px; cursor: pointer; border: 1px solid var(--accent); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #174b7a; }
+  .btn-ghost { background: #fff; color: var(--accent); }
+  .btn-reveal { background: #fff; color: var(--amber); border-color: var(--amber); font-size: 13px; padding: 4px 12px; margin-top: 8px; }
+  .suggested-answer { display: none; background: var(--amber-light); border-left: 3px solid var(--amber); border-radius: 6px; padding: 8px 12px; margin-top: 8px; font-size: 15px; }
+  .suggested-answer.show { display: block; }
+  .result { margin-top: 12px; font-weight: 600; }
+
+  .speak li { margin-bottom: 10px; }
+  .send-box { background: var(--green-light); border: 1px solid #b9e2c9; border-radius: var(--radius-lg); padding: 20px 24px; }
+  .send-box h2 { font-family: 'Space Grotesk', sans-serif; font-size: 19px; margin-bottom: 6px; }
+  #copyMsg { margin-left: 10px; color: var(--green); font-weight: 600; }
+  footer { text-align: center; color: var(--text3); font-size: 13px; margin-top: 40px; }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 28px; }
+    .defs { columns: 1; }
+    section.card { padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a class="back" href="index.html">← All listening activities · Toutes les activités</a>
+  <div class="kicker">Listening activity · Compréhension orale · B1–B2</div>
+  <h1>The fear of numbers <span class="num">10<sup>100</sup></span></h1>
+  <p class="subtitle">BBC Learning English – <em>6 Minute English</em> (2021)</p>
+  <div class="chips">
+    <span class="chip">B1–B2</span>
+    <span class="chip">Matching · Ordering · True/False · Gap-fill · Open questions</span>
+    <span class="chip">≈ 50 min</span>
+  </div>
+</header>
+
+<div class="score-bar">
+  <span class="score-label">Score</span>
+  <div class="score-progress"><div class="score-fill" id="scoreFill"></div></div>
+  <span class="score-val" id="scoreDisplay">0 / 26</span>
+</div>
+
+<!-- AUDIO -->
+<section class="card">
+  <h2>The audio</h2>
+  <p class="instr">Open the programme in a new tab. You will listen to the whole programme once, then to a 2-minute extract.</p>
+  <p class="fr">Ouvrez l'émission dans un nouvel onglet. Vous écouterez l'émission entière une fois, puis un extrait de 2 minutes.</p>
+  <div class="listen-box">
+    🎧 <a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2021/ep-210823" target="_blank" rel="noopener">BBC Learning English – The fear of numbers</a>
+    <ul>
+      <li><strong>Whole programme:</strong> about 6 minutes (Part 3)</li>
+      <li><strong>Focus extract (Part 4):</strong> starts when Sam says <em>"This is something The Why Factor programme…"</em> and stops when Neil says <em>"…we know enough to work things out"</em></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 1 WARM-UP -->
+<section class="card">
+  <h2><span class="step">1</span> Warm-up – Are you a numbers person?</h2>
+  <p class="instr">Before you listen, answer the questions in a few words.</p>
+  <p class="fr">Avant l'écoute, répondez en quelques mots.</p>
+  <ol class="qs">
+    <li>Are you good with numbers? Were maths lessons a good or a bad experience for you? Why?<textarea data-label="1.1"></textarea></li>
+    <li>Do you think some people are born "good at maths", or can anyone learn? Why?<textarea data-label="1.2"></textarea></li>
+    <li>Look at these match statistics: <em>Team A – 68% possession, 19 shots. Team B – 32% possession, 4 shots. Final score: 0–1.</em> What do the numbers tell you? What don't they tell you?<textarea data-label="1.3"></textarea></li>
+    <li>Who might use numbers to make you believe something? Think of advertising, politics, sport…<textarea data-label="1.4"></textarea></li>
+  </ol>
+  <h3>Prediction</h3>
+  <p>The largest number with a name is called a <em>googol</em>. How many zeros does it have?</p>
+  <div class="options" id="googol">
+    <label><input type="radio" name="googol" value="a"> a) 100</label>
+    <label><input type="radio" name="googol" value="b"> b) 1,000</label>
+    <label><input type="radio" name="googol" value="c"> c) 10,000</label>
+  </div>
+  <p class="fr" style="margin-top:8px;">You will check your answer in Part 3. · Vous vérifierez votre réponse dans la partie 3.</p>
+</section>
+
+<!-- 2 VOCABULARY -->
+<section class="card">
+  <h2><span class="step">2</span> Vocabulary – Match the words with their definitions</h2>
+  <p class="instr">All these words are in the programme. Choose the right letter for each word.</p>
+  <p class="fr">Tous ces mots sont dans l'émission. Choisissez la bonne lettre pour chaque mot.</p>
+
+  <ul class="defs">
+    <li><b>a</b> the possibility to develop and become good at something</li>
+    <li><b>b</b> worried and nervous</li>
+    <li><b>c</b> to find the answer by calculating or thinking</li>
+    <li><b>d</b> to make someone dislike something</li>
+    <li><b>e</b> the act of making people believe something that is false</li>
+    <li><b>f</b> basic mathematical skills</li>
+    <li><b>g</b> able to make people believe or do something</li>
+    <li><b>h</b> numbers, especially official statistics</li>
+    <li><b>i</b> to deal successfully with a difficult situation</li>
+    <li><b>j</b> to question whether something is true or right</li>
+  </ul>
+
+  <table class="match" id="matchTable">
+    <tr><th>#</th><th>Word</th><th>Letter</th></tr>
+  </table>
+
+  <h3>Quick check</h3>
+  <p>Complete with a phrasal verb from the table:<br>
+  <em>One bad maths teacher can <input type="text" class="gap" id="qc1" data-label="2.QC-a"> you <input type="text" class="gap" id="qc2" data-label="2.QC-b"> numbers for life.</em></p>
+
+  <div class="btns">
+    <button class="btn btn-primary" onclick="checkPart2()">Check answers</button>
+    <button class="btn btn-ghost" onclick="resetPart(2)">Reset</button>
+  </div>
+  <div class="result" id="res2"></div>
+</section>
+
+<!-- 3 FIRST LISTENING -->
+<section class="card">
+  <h2><span class="step">3</span> First listening – the whole programme</h2>
+  <p class="instr">Listen once for the general meaning. Don't worry if you don't understand every word.</p>
+  <p class="fr">Écoutez une fois pour le sens général. Ne vous inquiétez pas si vous ne comprenez pas tout.</p>
+
+  <h3>A. Was your prediction right?</h3>
+  <p>Go back to your prediction in Part 1 – it is checked with this part.</p>
+
+  <h3>B. Number the topics in the order you hear them (1–5)</h3>
+  <table class="match" id="orderTable">
+    <tr><th>Order</th><th>Topic</th></tr>
+  </table>
+
+  <h3>C. True or false? If false, correct the sentence.</h3>
+  <div id="tfBox"></div>
+
+  <div class="btns">
+    <button class="btn btn-primary" onclick="checkPart3()">Check answers</button>
+    <button class="btn btn-ghost" onclick="resetPart(3)">Reset</button>
+  </div>
+  <div class="result" id="res3"></div>
+</section>
+
+<!-- 4 SECOND LISTENING -->
+<section class="card">
+  <h2><span class="step">4</span> Second listening – focus on the extract</h2>
+  <p class="instr">Listen to the extract twice. Answer in short sentences, then compare with the suggested answer.</p>
+  <p class="fr">Écoutez l'extrait deux fois. Répondez par des phrases courtes, puis comparez avec la réponse suggérée.</p>
+
+  <h3>A. Charles Seife</h3>
+  <ol class="qs" start="1">
+    <li>What are his two jobs, and where does he work?
+      <textarea data-label="4.1"></textarea>
+      <button class="btn btn-reveal" onclick="toggleAnswer(this)">Show suggested answer</button>
+      <div class="suggested-answer">He is an author and a professor at New York University.</div></li>
+    <li>Name three groups of people who use numbers to deceive the public.
+      <textarea data-label="4.2"></textarea>
+      <button class="btn btn-reveal" onclick="toggleAnswer(this)">Show suggested answer</button>
+      <div class="suggested-answer">Advertisers, marketers and politicians.</div></li>
+    <li>According to Seife, why is it difficult to challenge these people?
+      <textarea data-label="4.3"></textarea>
+      <button class="btn btn-reveal" onclick="toggleAnswer(this)">Show suggested answer</button>
+      <div class="suggested-answer">Because we are primed (trained) not to question numbers, so challenges are ineffective.</div></li>
+  </ol>
+
+  <h3>B. Words explained in the audio</h3>
+  <p>Sam and Neil explain three difficult words. Write their meaning in your own words.</p>
+  <ol class="qs" type="a">
+    <li><strong>primed</strong><textarea data-label="4.B primed"></textarea></li>
+    <li><strong>oratory</strong><textarea data-label="4.B oratory"></textarea></li>
+    <li><strong>spurious</strong><textarea data-label="4.B spurious"></textarea>
+      <button class="btn btn-reveal" onclick="toggleAnswer(this)">Show suggested answers</button>
+      <div class="suggested-answer"><strong>primed</strong> = told to behave in a certain way in a certain situation<br><strong>oratory</strong> = good, effective public speaking<br><strong>spurious</strong> = false, not correct, inaccurate</div></li>
+  </ol>
+
+  <h3>C. Sam and Neil</h3>
+  <ol class="qs" start="4">
+    <li>According to Sam, why are numbers more dangerous than words in a political speech?
+      <textarea data-label="4.4"></textarea>
+      <button class="btn btn-reveal" onclick="toggleAnswer(this)">Show suggested answer</button>
+      <div class="suggested-answer">Numbers are more persuasive – they make you believe that something is true.</div></li>
+    <li>Neil gives a very complicated statistic about meat eaters. What point is he making?
+      <textarea data-label="4.5"></textarea>
+      <button class="btn btn-reveal" onclick="toggleAnswer(this)">Show suggested answer</button>
+      <div class="suggested-answer">Unless you are confident with numbers, you won't challenge the facts and figures you are given.</div></li>
+    <li>Complete the sentence:<br>
+      <em>Girls are more <input type="text" class="gap" id="g1" data-label="4.6-a"> about learning maths, but they aren't any <input type="text" class="gap" id="g2" data-label="4.6-b"> with numbers than their more <input type="text" class="gap" id="g3" data-label="4.6-c"> classmates.</em></li>
+  </ol>
+
+  <h3>D. Paula Miles</h3>
+  <ol class="qs" start="7">
+    <li>What does she teach, to which students, and where?
+      <textarea data-label="4.7"></textarea>
+      <button class="btn btn-reveal" onclick="toggleAnswer(this)">Show suggested answer</button>
+      <div class="suggested-answer">She teaches statistics to psychology students at St Andrews University.</div></li>
+    <li>She says we can all be "a numbers person" – but on one condition. Which one?
+      <textarea data-label="4.8"></textarea>
+      <button class="btn btn-reveal" onclick="toggleAnswer(this)">Show suggested answer</button>
+      <div class="suggested-answer">If we are taught in the right way.</div></li>
+    <li>Does she think we will all become mathematicians? What will we all reach?
+      <textarea data-label="4.9"></textarea>
+      <button class="btn btn-reveal" onclick="toggleAnswer(this)">Show suggested answer</button>
+      <div class="suggested-answer">No – but we will all reach the basic numeracy skills we need to cope in our environment.</div></li>
+    <li>Neil concludes: "I think it's about <input type="text" class="gap" id="g4" data-label="4.10-gap">." Why does he use this word?
+      <textarea data-label="4.10"></textarea>
+      <button class="btn btn-reveal" onclick="toggleAnswer(this)">Show suggested answer</button>
+      <div class="suggested-answer"><em>survival</em> – we need basic numeracy to cope with real-life situations, not to be a genius like Einstein.</div></li>
+  </ol>
+
+  <div class="btns">
+    <button class="btn btn-primary" onclick="checkPart4()">Check the gaps</button>
+    <button class="btn btn-ghost" onclick="resetPart(4)">Reset</button>
+  </div>
+  <div class="result" id="res4"></div>
+</section>
+
+<!-- 5 FOLLOW-UP -->
+<section class="card">
+  <h2><span class="step">5</span> Follow-up – Your turn</h2>
+  <p class="instr">Choose one question. Prepare notes here, then talk for 2 minutes. Use at least four words from Part 2 or Part 4.</p>
+  <p class="fr">Choisissez une question. Préparez des notes ici, puis parlez pendant 2 minutes. Utilisez au moins quatre mots des parties 2 ou 4.</p>
+  <ol class="qs speak">
+    <li>"Possession 68%" – can football statistics be spurious? Give an example from a match you watched.</li>
+    <li>Find an advert or a headline with a percentage in it. Is the figure persuasive? Should we challenge it?</li>
+    <li>Many employers and business schools want people with good numeracy. Do you agree with Paula Miles that anyone can become a numbers person?</li>
+  </ol>
+  <textarea data-label="5 notes" style="min-height:110px" placeholder="My notes…"></textarea>
+</section>
+
+<!-- SEND -->
+<section class="send-box">
+  <h2>Send your answers to your teacher</h2>
+  <p>Type your name, click the button, then paste your answers into an email or the chat.</p>
+  <p class="fr" style="margin-bottom:10px;">Tapez votre nom, cliquez sur le bouton, puis collez vos réponses dans un e-mail ou dans la discussion.</p>
+  <input type="text" id="studentName" placeholder="Your name" style="width:220px;">
+  <button class="btn btn-primary" onclick="copyAnswers()">Copy my answers</button><span id="copyMsg"></span>
+</section>
+
+<footer>
+  Audio © BBC Learning English · Activity by F-X Priour · Plain HTML, hosted on GitHub Pages
+</footer>
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const MATCH = [
+  ["to put someone off (something)", "d"],
+  ["figures (n.)", "h"],
+  ["deception", "e"],
+  ["to challenge (a fact)", "j"],
+  ["persuasive", "g"],
+  ["anxious", "b"],
+  ["to cope (with)", "i"],
+  ["numeracy", "f"],
+  ["potential (n.)", "a"],
+  ["to work something out", "c"]
+];
+const ORDER = [
+  ["A university teacher says anyone can be good with numbers", 4],
+  ["The answer to the googol question", 5],
+  ["Sam and Neil remember maths at school", 1],
+  ["Girls and anxiety about maths", 3],
+  ["A professor explains how numbers can be used to deceive people", 2]
+];
+const TF = [
+  ["Neil and Sam were both good at maths at school.", "F", "Neither of them was good at maths."],
+  ["Neil thinks maths at school was too theoretical.", "T", ""],
+  ["Sam can easily work out Neil's statistic about meat eaters.", "F", "She says she would have to go away and work it out."],
+  ["According to the programme, girls are worse at maths than boys.", "F", "Girls are more anxious, but they are not worse with numbers."],
+  ["The programme ends with a review of the new vocabulary.", "T", ""]
+];
+const GAPS = { g1: ["anxious"], g2: ["worse"], g3: ["confident"], g4: ["survival"] };
+const TOTAL = 26; // 10 + 1 + 1 (googol) + 5 + 5 + 4
+const scores = { 2: 0, 3: 0, 4: 0 };
+
+/* ---------- BUILD ---------- */
+const letters = "abcdefghij".split("");
+const mt = document.getElementById("matchTable");
+MATCH.forEach(([w], i) => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td>${i + 1}</td><td>${w}</td><td><select id="m${i}" data-label="2.${i + 1} ${w}"><option value="">–</option>${letters.map(l => `<option>${l}</option>`).join("")}</select><span class="mark" id="mm${i}"></span></td>`;
+  mt.appendChild(tr);
+});
+const ot = document.getElementById("orderTable");
+ORDER.forEach(([t], i) => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td><select id="o${i}" data-label="3.B ${t}"><option value="">–</option>${[1,2,3,4,5].map(n => `<option>${n}</option>`).join("")}</select><span class="mark" id="om${i}"></span></td><td>${t}</td>`;
+  ot.appendChild(tr);
+});
+const tfBox = document.getElementById("tfBox");
+TF.forEach(([s], i) => {
+  const d = document.createElement("div");
+  d.className = "tf-row";
+  d.innerHTML = `<div>${i + 1}. ${s}<span class="mark" id="tfm${i}"></span></div>
+    <div><label><input type="radio" name="tf${i}" value="T"> True</label><label><input type="radio" name="tf${i}" value="F"> False</label></div>
+    <textarea id="tfc${i}" data-label="3.C${i + 1} correction" placeholder="Correction (if false)"></textarea>`;
+  tfBox.appendChild(d);
+});
+
+/* ---------- HELPERS ---------- */
+const norm = s => s.trim().toLowerCase().replace(/[.,!?;:'"’]/g, "").replace(/\s+/g, " ");
+function mark(el, markEl, ok, correct) {
+  el.classList.remove("ok", "ko");
+  el.classList.add(ok ? "ok" : "ko");
+  if (markEl) {
+    markEl.className = "mark " + (ok ? "ok-t" : "ko-t");
+    markEl.textContent = ok ? "✓" : "✗ " + correct;
+  }
+}
+function updateScore() {
+  const s = scores[2] + scores[3] + scores[4];
+  document.getElementById("scoreDisplay").textContent = `${s} / ${TOTAL}`;
+  document.getElementById("scoreFill").style.width = (s / TOTAL * 100) + "%";
+}
+function toggleAnswer(btn) {
+  const box = btn.nextElementSibling;
+  box.classList.toggle("show");
+  btn.textContent = box.classList.contains("show") ? btn.textContent.replace("Show", "Hide") : btn.textContent.replace("Hide", "Show");
+}
+
+/* ---------- CHECKS ---------- */
+function checkPart2() {
+  let s = 0;
+  MATCH.forEach(([, a], i) => {
+    const el = document.getElementById("m" + i);
+    const ok = el.value === a; if (ok) s++;
+    mark(el, document.getElementById("mm" + i), ok, a);
+  });
+  const q1 = document.getElementById("qc1"), q2 = document.getElementById("qc2");
+  const ok1 = ["put", "puts"].includes(norm(q1.value)), ok2 = norm(q2.value) === "off";
+  mark(q1, null, ok1); mark(q2, null, ok2);
+  if (ok1 && ok2) s++;
+  scores[2] = s; updateScore();
+  document.getElementById("res2").textContent = `Part 2: ${s} / 11` + (ok1 && ok2 ? "" : " – Quick check: put … off");
+}
+function checkPart3() {
+  let s = 0;
+  const g = document.querySelector('input[name="googol"]:checked');
+  const gOk = g && g.value === "a"; if (gOk) s++;
+  const gBox = document.getElementById("googol");
+  gBox.querySelectorAll("label").forEach(l => l.style.color = "");
+  gBox.querySelector('input[value="a"]').parentElement.style.color = "var(--green)";
+  if (g && !gOk) g.parentElement.style.color = "var(--red)";
+  ORDER.forEach(([, n], i) => {
+    const el = document.getElementById("o" + i);
+    const ok = Number(el.value) === n; if (ok) s++;
+    mark(el, document.getElementById("om" + i), ok, n);
+  });
+  TF.forEach(([, a, corr], i) => {
+    const r = document.querySelector(`input[name="tf${i}"]:checked`);
+    const ok = r && r.value === a; if (ok) s++;
+    const m = document.getElementById("tfm" + i);
+    m.className = "mark " + (ok ? "ok-t" : "ko-t");
+    m.textContent = ok ? (a === "F" ? " ✓ False – " + corr : " ✓ True") : (a === "F" ? " ✗ False – " + corr : " ✗ True");
+  });
+  scores[3] = s; updateScore();
+  document.getElementById("res3").textContent = `Part 3: ${s} / 11 (googol: a googol has 100 zeros – 10 to the power of 100)`;
+}
+function checkPart4() {
+  let s = 0;
+  Object.entries(GAPS).forEach(([id, ans]) => {
+    const el = document.getElementById(id);
+    const ok = ans.includes(norm(el.value)); if (ok) s++;
+    mark(el, null, ok);
+    if (!ok) el.title = "Answer: " + ans[0];
+  });
+  scores[4] = s; updateScore();
+  const missed = Object.entries(GAPS).filter(([id, ans]) => !ans.includes(norm(document.getElementById(id).value))).map(([, a]) => a[0]);
+  document.getElementById("res4").textContent = `Gaps: ${s} / 4` + (missed.length ? ` – answers: ${missed.join(", ")}` : "") + ". Use the buttons to compare your open answers.";
+}
+function resetPart(n) {
+  const sec = document.querySelectorAll("section.card")[n];
+  sec.querySelectorAll("select").forEach(e => e.value = "");
+  sec.querySelectorAll("input[type=text]").forEach(e => { e.value = ""; e.title = ""; });
+  sec.querySelectorAll("input[type=radio]").forEach(e => e.checked = false);
+  sec.querySelectorAll(".ok, .ko").forEach(e => e.classList.remove("ok", "ko"));
+  sec.querySelectorAll(".mark").forEach(e => { e.textContent = ""; });
+  sec.querySelectorAll(".suggested-answer.show").forEach(e => { e.classList.remove("show"); e.previousElementSibling.textContent = e.previousElementSibling.textContent.replace("Hide", "Show"); });
+  if (n === 3) document.querySelectorAll("#googol label").forEach(l => l.style.color = "");
+  const r = document.getElementById("res" + n); if (r) r.textContent = "";
+  scores[n] = 0; updateScore();
+}
+
+/* ---------- COPY ANSWERS ---------- */
+function copyAnswers() {
+  const name = document.getElementById("studentName").value.trim() || "(no name)";
+  const lines = [`The fear of numbers – answers from ${name}`, `Score: ${document.getElementById("scoreDisplay").textContent}`, ""];
+  const g = document.querySelector('input[name="googol"]:checked');
+  lines.push(`1. Googol prediction: ${g ? g.value : "–"}`);
+  document.querySelectorAll("[data-label]").forEach(el => {
+    if (el.tagName === "SELECT" || el.tagName === "TEXTAREA" || el.type === "text") {
+      if (el.id === "studentName") return;
+      lines.push(`${el.dataset.label}: ${el.value.trim() || "–"}`);
+    }
+  });
+  TF.forEach((_, i) => {
+    const r = document.querySelector(`input[name="tf${i}"]:checked`);
+    lines.push(`3.C${i + 1} T/F: ${r ? r.value : "–"}`);
+  });
+  const text = lines.join("\n");
+  const done = () => { document.getElementById("copyMsg").textContent = "Copied! Paste it into your message."; };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done) {
+  const ta = document.createElement("textarea");
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); done(); } catch (e) { alert(text); }
+  ta.remove();
+}
+</script>
+</body>
+</html>
