@@ -51,13 +51,17 @@
   .back { display: inline-block; margin-bottom: 20px; font-size: 14px; color: var(--accent); text-decoration: none; }
   .back:hover { text-decoration: underline; }
 
+  .sticky { position: sticky; top: 0; z-index: 10; margin-bottom: 24px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); padding: 8px 0; }
   .score-bar {
-    position: sticky; top: 0; z-index: 10;
     display: flex; align-items: center; gap: 14px;
     background: rgba(255,255,255,.95); backdrop-filter: blur(4px);
     border: 1px solid var(--border); border-radius: var(--radius-lg);
-    padding: 10px 18px; margin-bottom: 24px;
+    padding: 10px 18px;
   }
+  .audio-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: rgba(255,255,255,.97); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 8px 14px; }
+  .audio-bar audio { flex: 1; min-width: 240px; height: 40px; }
+  .audio-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-sm { font-size: 13px; padding: 6px 12px; }
   .score-label { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--text3); }
   .score-progress { flex: 1; height: 8px; background: var(--accent-light); border-radius: 8px; overflow: hidden; }
   .score-fill { height: 100%; width: 0; background: var(--accent); transition: width .4s; }
@@ -73,8 +77,6 @@
   .fr { color: var(--text3); font-size: 14px; font-style: italic; margin-bottom: 16px; }
   h3 { font-size: 16px; font-weight: 600; margin: 20px 0 10px; color: var(--accent); }
 
-  .player { display: flex; justify-content: center; margin: 14px 0; }
-  .player iframe { width: 100%; max-width: 400px; height: 500px; border: 1px solid var(--border); border-radius: var(--radius); background: #000; }
   .listen-box { background: var(--accent-light); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; margin-top: 10px; }
   .listen-box a { color: var(--accent); font-weight: 600; }
   .listen-box ul { margin: 8px 0 0 20px; }
@@ -148,22 +150,28 @@
   </div>
 </header>
 
-<div class="score-bar">
-  <span class="score-label">Score</span>
-  <div class="score-progress"><div class="score-fill" id="scoreFill"></div></div>
-  <span class="score-val" id="scoreDisplay">0 / 26</span>
+<div class="sticky">
+  <div class="score-bar">
+    <span class="score-label">Score</span>
+    <div class="score-progress"><div class="score-fill" id="scoreFill"></div></div>
+    <span class="score-val" id="scoreDisplay">0 / 26</span>
+  </div>
+  <div class="audio-bar" id="player">
+    <audio id="audio" controls preload="metadata" src="https://downloads.bbc.co.uk/learningenglish/features/6min/210823_6min_english_maths_download.mp3"></audio>
+    <div class="audio-btns">
+      <button class="btn btn-ghost btn-sm" onclick="playWhole()">▶ Whole programme</button>
+      <button class="btn btn-primary btn-sm" onclick="playExtract()">▶ Extract 1:49 – 4:45</button>
+    </div>
+  </div>
 </div>
 
 <!-- AUDIO -->
 <section class="card">
   <h2>The audio</h2>
-  <p class="instr">Play the programme below. You will listen to the whole programme once, then to a 3-minute extract (1:49 – 4:45).</p>
-  <p class="fr">Écoutez l'émission ci-dessous. Vous écouterez l'émission entière une fois, puis un extrait de 3 minutes (1:49 – 4:45).</p>
-  <div class="player" id="player">
-    <iframe src="https://www.bbc.co.uk/programmes/p09sxbjw/player" title="BBC 6 Minute English – The fear of numbers" width="400" height="500" frameborder="0" allow="autoplay; fullscreen" loading="lazy"></iframe>
-  </div>
+  <p class="instr">Use the audio player at the top of the page – it stays visible while you answer. You will listen to the whole programme once, then to a 3-minute extract (1:49 – 4:45).</p>
+  <p class="fr">Utilisez le lecteur audio en haut de la page – il reste visible pendant que vous répondez. Vous écouterez l'émission entière une fois, puis un extrait de 3 minutes (1:49 – 4:45).</p>
   <div class="listen-box">
-    🎧 Player not working? Open it on the BBC website: <a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210823" target="_blank" rel="noopener">BBC Learning English – The fear of numbers</a>
+    🎧 Audio not working? Open the programme on the BBC website: <a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210823" target="_blank" rel="noopener">BBC Learning English – The fear of numbers</a>
     <ul>
       <li><strong>Whole programme:</strong> about 6 minutes (Part 3)</li>
       <li><strong>Focus extract (Part 4): 1:49 – 4:45.</strong> It starts when Sam says <em>"This is something The Why Factor programme…"</em> and stops when Neil says <em>"…we know enough to work things out"</em></li>
@@ -254,7 +262,7 @@
 <section class="card">
   <h2><span class="step">4</span> Second listening – focus on the extract</h2>
   <div class="listen-box" style="margin:6px 0 12px;">🎧 <strong>Extract: 1:49 – 4:45</strong> · from <em>"This is something The Why Factor programme…"</em> to <em>"…we know enough to work things out"</em></div>
-  <p class="instr">Scroll up to the <a href="#player" style="color:var(--accent)">player</a> and listen to the extract twice. Answer in short sentences, then compare with the suggested answer.</p>
+  <p class="instr">Click <strong>▶ Extract 1:49 – 4:45</strong> in the player at the top – it stops automatically. Listen twice. Answer in short sentences, then compare with the suggested answer.</p>
   <p class="fr">Extrait : de 1:49 à 4:45. Écoutez l'extrait deux fois. Répondez par des phrases courtes, puis comparez avec la réponse suggérée.</p>
 
   <h3>A. Charles Seife</h3>
@@ -352,6 +360,16 @@
 </div>
 
 <script>
+/* ---------- AUDIO ---------- */
+const audio = document.getElementById("audio");
+const EX_START = 109, EX_END = 285; // 1:49 – 4:45
+let stopAt = null;
+function playWhole() { stopAt = null; audio.currentTime = 0; audio.play(); }
+function playExtract() { stopAt = EX_END; audio.currentTime = EX_START; audio.play(); }
+audio.addEventListener("timeupdate", () => {
+  if (stopAt !== null && audio.currentTime >= stopAt) { audio.pause(); stopAt = null; }
+});
+
 /* ---------- DATA ---------- */
 const MATCH = [
   ["to put someone off (something)", "d"],
